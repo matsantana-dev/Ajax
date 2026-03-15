@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript">
+            function rodaAjax() {
+                let n = document.getElementById("idN").value;
+                fetch("Calcular?txtNumero="+n, {
+                    method: 'GET',
+                    //headers,
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    //body: JSON.stringify(dados)
+                })
+                        .then(response => response.json())
+                        .then(dados => {
+                            if(!dados.erro){
+                                document.getElementById("idDiv").innerHtml="<h1>" +
+                                dados.sit + "<br>" + dados.multiplo + "<br>Raiz = " 
+                                + dados.raiz + "</h1>";
+                            }
+                            else {
+                                document.getElementById("idDiv").innerHtml="<h1>"
+                                + dados.msg + "</h1>";
+                            }
+                        })
+                        .catch(error => {
+                            document.getElementById("idDiv").innerHtml="<h1>Catch: "
+                            + error + "</h1>";
+                        });
+
+            }
+        </script>
+    </head>
+    <body>
+        <h1> Com fetch </h1>
+        Número: <input type="text" name="txtN" id="idN" />
+        <input type="button" name="b1" id="idB1" value="Rodar" onclick="rodaAjax()"/>
+        <div id="idDiv"></div>
+    </body>
+</html>

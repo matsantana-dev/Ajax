@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript">
+ 
+            function rodaAjax(){
+                var ajax=false;
+                if(window.XMLHttpRequest){ //browser não microsoft
+                    ajax= new XMLHttpRequest();
+                }
+                else
+                {
+                    if(window.ActiveXObject)//browser Microsoft
+                        ajax=new ActiveXObject("Microsoft.XMLHTTP");
+
+                }
+                if(ajax){
+                    //inicia a chamada ao servlet Mostrar em background
+                    //assincrona
+                    //método get, servlet Mostrar, assincrona true
+                    let n = document.getElementById("idN").value;
+                    ajax.open("get","Avaliar?txtNumero="+n,true);
+                    //toda vez que o ajax mudar de status, ele executa
+                    //a função anônima abaixo
+                    ajax.onreadystatechange = function () {
+                        if(ajax.readyState==4){
+                            var dados;
+                            try{
+                                dados=JSON.parse(ajax.responseText);
+                            }
+                            catch(erro){
+                                 dados=eval('(' + ajax.responseText + ')');
+                            }
+                            if(!dados.erro){
+                                document.getElementById("idDiv").innerHtml="<h1>" +
+                                dados.sit + "<br>" + dados.multiplo + "<br>Raiz = " 
+                                + dados.raiz + "</h1>";
+                            }
+                            else {
+                                document.getElementById("idDiv").innerHtml="<h1>"
+                                + dados.msg + "</h1>";
+                            }
+                        }
+                    };
+                    ajax.send(null);
+                }         
+            }
+        </script>
+    </head>
+    <body>
+        Número: <input type="text" name="txtN" id="idN" />
+        <input type="button" name="b1" id="idB1" value="Rodar" onclick="rodaAjax()"/>
+        <a href="comFetch.html"><input type="button" value="Chamar fetch" /></a>
+        <div id="idDiv"></div>
+    </body>
+</html>

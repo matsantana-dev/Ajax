@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/Html.html to edit this template
+-->
+<html>
+    <head>
+        <title>TODO supply a title</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script type="text/javascript">
+            
+            function rodaAjax() {
+                var ajax = false;
+                if (window.XMLHttpRequest) // Browser não Microsoft
+                    ajax = new XMLHttpRequest();
+                else {
+                    if (window.ActiveXObject) // Browser Microsoft
+                        ajax = new ActiveXObject("Microsoft.XMLHTTP");
+                }
+                if (ajax) {
+                    // inicia a chamada ao servlet Mostrar em background
+                    //assíncrona
+                    //método get, servlet Mostrar, assíncrona true        
+                    ajax.open("get","Mostrar?txtCodigo=" + document.getElementById("idCodigo").value + "&txtNome=" + document.getElementById("idNome").value,
+                    true);
+                    //toda vez que o ajax mudar de status, ele executa a função anônima abaixo
+                    ajax.onreadystatechange = function(){
+                        if (ajax.readyState == 4) {
+                            var dados;
+                            try {
+                                dados = JSON.parse(ajax.responseText);
+                        } catch (erro) {
+                            dados = eval('(' + ajax.responseText + ')');
+                        }
+                        document.getElementById("idNome").value = dados.nome;
+                    }
+            };
+            ajax.send(null);
+        }
+    }
+        </script>
+        
+    </head>
+    <body>
+        Código: <input type="text" name="txtCodigo" id="idCodigo" /> <br>
+        Nome: <input type="text" name="txtNome" id="idNome" /> <br>
+        <input type="button" name="b1" value="Rodar" onclick="rodaAjax()" />
+    </body>
+</html>
