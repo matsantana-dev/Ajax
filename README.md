@@ -1,2 +1,2 @@
 # Ajax
-Mexendo com ajax
+Testando pequenos projetos que utilizem ajax
