@@ -1,2 +1,2 @@
 # Ajax
-Testando pequenos projetos que utilizem ajax
+Testando pequenos códigos que utilizem ajax
